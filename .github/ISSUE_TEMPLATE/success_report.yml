@@ -1,0 +1,50 @@
+name: Success report
+description: Share a working adapter or macOS version
+title: "[Success]: "
+labels: ["success"]
+body:
+  - type: input
+    id: mac-model
+    attributes:
+      label: Mac model
+      description: Example: MacBookPro17,1
+    validations:
+      required: true
+  - type: input
+    id: macos-version
+    attributes:
+      label: macOS version
+      description: Output of sw_vers
+    validations:
+      required: true
+  - type: input
+    id: adapter
+    attributes:
+      label: Adapter / hub
+      description: Brand/model if known.
+    validations:
+      required: true
+  - type: input
+    id: vidpid
+    attributes:
+      label: USB VID:PID
+      description: Example: 0x0bda:0x8153
+    validations:
+      required: false
+  - type: dropdown
+    id: mac
+    attributes:
+      label: Reported Ethernet MAC
+      options:
+        - 00:00:00:00:00:00
+        - Nonzero MAC
+        - Not sure
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: Notes
+      description: Link speed, DHCP behavior, router/network quirks, or anything useful.
+    validations:
+      required: false

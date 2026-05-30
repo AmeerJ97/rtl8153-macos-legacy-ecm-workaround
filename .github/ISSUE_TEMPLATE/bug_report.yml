@@ -1,0 +1,65 @@
+name: Bug report
+description: Report a failed or partially working RTL8153 workaround attempt
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting this. Please redact private values before posting logs.
+  - type: input
+    id: mac-model
+    attributes:
+      label: Mac model
+      description: Example: MacBookPro17,1
+    validations:
+      required: true
+  - type: input
+    id: macos-version
+    attributes:
+      label: macOS version
+      description: Output of sw_vers
+    validations:
+      required: true
+  - type: input
+    id: adapter
+    attributes:
+      label: Adapter / hub
+      description: Include brand/model if known and whether it is direct-attached or inside a hub.
+    validations:
+      required: true
+  - type: input
+    id: vidpid
+    attributes:
+      label: USB VID:PID
+      description: Example: 0x0bda:0x8153
+    validations:
+      required: false
+  - type: dropdown
+    id: result
+    attributes:
+      label: Result
+      options:
+        - No USB device detected
+        - USB device detected, no enX interface
+        - enX interface created, no DHCP
+        - DHCP works, no internet
+        - Works but MAC is 00:00:00:00:00:00
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: output
+    attributes:
+      label: Sanitized check script output
+      description: Paste output from ./scripts/check-realtek-ethernet.sh after redacting private values.
+      render: text
+    validations:
+      required: false
+  - type: textarea
+    id: notes
+    attributes:
+      label: Notes
+      description: Anything else that seems relevant.
+    validations:
+      required: false
